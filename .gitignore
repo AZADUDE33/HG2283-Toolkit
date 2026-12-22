@@ -13,5 +13,7 @@
 *.user
 *.zip
 !/portable/HG2283-Toolkit-1.0.0-win-x64.zip
+!/portable/HG2283-Toolkit-1.1.0-win-x64.zip
+!/portable/HGScan-1.1.0-win-x64.zip
 .vs/
 .vscode/

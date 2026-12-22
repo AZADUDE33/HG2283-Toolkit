@@ -52,7 +52,12 @@ public static class PatriotPort
     /// in this same process for one D0 + D2/90 pair. D0 may change device state.
     /// The returned buffers contain identifiers and should never be published raw.
     /// </summary>
-    public static Dictionary<string, byte[]> Read(bool flash)
+    internal static void ForgetSelection()
+    {
+        lock (Gate) { proof = recoveryProof = null; }
+    }
+
+    internal static Dictionary<string, byte[]> ReadSelected(bool flash, DiskChoice choice)
     {
         lock (Gate)
         {
@@ -62,6 +67,12 @@ public static class PatriotPort
             recoveryProof = null;
             Target t = Find();
             Require(t != null, "No supported HG2283 device on direct PCIe.");
+            Require(choice != null && choice.Patriot && !choice.Blocked &&
+                    Same(t.DiskPath, choice.Path) && Same(t.Slot, choice.Location) &&
+                    t.Miniport == choice.Miniport && t.Rom == choice.Rom &&
+                    (!t.Rom || !choice.Critical),
+                    "Выбранный диск и контроллер HG2283 не совпали.");
+            DiskInventory.Recheck(choice);
             if (flash)
             {
                 Require(t.Rom && t.Miniport, "Flash ID requires HG2283 ROM and the verified Phison driver.");
