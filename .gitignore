@@ -1,0 +1,17 @@
+# Local builds, personal snapshots and service packages
+/build/
+*.p320
+*.bin
+*.dll
+*.sys
+*.exe
+*.srb
+*.reply
+*.log
+*.jsonl
+*.pdb
+*.user
+*.zip
+!/portable/HG2283-Toolkit-1.0.0-win-x64.zip
+.vs/
+.vscode/
